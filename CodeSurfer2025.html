@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshConnect - Farm to Table Platform</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d5a27;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo i {
+            color: #4CAF50;
+            animation: bounce 2s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4CAF50;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #4CAF50;
+            padding: 10px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: #4CAF50;
+            color: white;
+        }
+
+        /* Page sections - initially hidden */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Home Section */
+        #home.active {
+            display: block;
+        }
+
+        .hero {
+            margin-top: 80px;
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.9), rgba(139, 195, 74, 0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="farm" patternUnits="userSpaceOnUse" width="100" height="100"><rect fill="%23f0f8ff" width="100" height="100"/><circle fill="%234CAF50" opacity="0.1" cx="50" cy="50" r="30"/></pattern></defs><rect fill="url(%23farm)" width="100%" height="100%"/></svg>');
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* Search Bar */
+        .search-section {
+            background: white;
+            padding: 40px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus-within {
+            border-color: #4CAF50;
+            box-shadow: 0 10px 40px rgba(76, 175, 80, 0.2);
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 20px 25px;
+            border: none;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .search-filters {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 10px 20px;
+            background: #f8f9fa;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn {
+            padding: 20px 30px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Products Grid */
+        .products {
+            padding: 50px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #2d5a27;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-farmer {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        .product-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-organic {
+            background: #e8f5e8;
+            color: #2d5a27;
+        }
+
+        .badge-local {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #ffc107;
+        }
+
+        /* Farmers Section */
+        .farmer-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .farmer-header {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .farmer-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+        }
+
+        .farmer-details {
+            padding: 2rem;
+        }
+
+        /* About Section */
+        .about-content {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .about-icon {
+            font-size: 3rem;
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2d5a27;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        /* Login/Signup Modal */
+        .modal {
+        display: none;          /* keep default hidden */
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+
+        overflow-y: auto;       /* 🔹 allow whole modal to scroll if needed */
+        }
+
+.modal-content {
+  background: #fff;
+  margin: 5% auto;        /* center vertically */
+  padding: 20px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 600px;
+
+  max-height: 80vh;       /* 🔹 restrict height */
+  overflow-y: auto;       /* 🔹 scroll inside content */
+}
+
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #4CAF50;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 1500;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-total {
+            padding: 2rem;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .search-results {
+            background: white;
+            margin-top: 2rem;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .map-container {
+    width: 100%;
+    height: 600px; /* adjust as needed */
+    position: relative;
+}
+
+.farmer-map {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-image: url('satellite_clean.png');
+    background-size: cover;   /* fills the area */
+    background-position: center;
+    border-radius: 20px;
+}
+
+.map-farmer {
+    position: absolute;
+    background: #4caf50;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+        .map-farmer:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .search-filters {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #4CAF50;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                display: none;
+            }
+            
+            .nav-links.mobile-open {
+                display: flex;
+            }
+        }
+
+        
+
+        .search-btn {
+  background: #28a745;   /* green */
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 50%;    /* makes it circular */
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-btn i {
+  margin: 0;  /* remove extra spacing */
+}
+
+    </style>
+</head>
+<body>
+    
+    
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo" onclick="showPage('home')">
+                <i class="fas fa-leaf"></i>
+                FreshConnect
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('products')">Products</a></li>
+                <li><a onclick="showPage('farmers')">Farmers</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+            <div class="user-actions">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <button class="btn btn-secondary" onclick="openModal('login')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('signup')">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page-section active">
+        <!-- Hero Section -->
+
+        <section class="hero">
+            <div class="container">
+                <h1>Farm Fresh, Direct to You</h1>
+                <p>Connect directly with local farmers and get the freshest produce delivered to your doorstep. Support sustainable farming while enjoying premium quality food.</p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="showPage('products')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Start Shopping
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('farmer-signup')">
+                        <i class="fas fa-tractor"></i>
+                        Join as Farmer
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search for fresh products....">
+                    <div class="search-filters">
+                        <select class="filter-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="grains">Grains</option>
+                            <option value="herbs">Herbs</option>
+                            <option value="dairy">Dairy</option>
+                        </select>
+                        <select class="filter-select" id="distanceFilter">
+                            <option value="">Any Distance</option>
+                            <option value="5">5 km</option>
+                            <option value="10">10 km</option>
+                            <option value="25">25 km</option>
+                            <option value="50">50 km</option>
+                        </select>
+                        <select class="filter-select" id="typeFilter">
+                            <option value="">All Types</option>
+                            <option value="organic">Organic</option>
+                            <option value="conventional">Conventional</option>
+                        </select>
+                    </div>
+                    <button class="search-btn" onclick="performSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+
+
+                </div>
+                
+                <!-- Search Results -->
+                <div id="searchResults" class="search-results" style="display: none;">
+                    <h3>Search Results</h3>
+                    <div id="searchResultsGrid" class="products-grid"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products" class="page-section">
+        <section class="products">
+            <div class="container">
+                <h2 class="section-title">Fresh Products Available Now</h2>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Farmers Page -->
+    <div id="farmers" class="page-section">
+        <section class="products">
+            <div class="container">
+                <h2 class="section-title">Meet Our Farmers</h2>
+                
+                <!-- Interactive Map -->
+                <div class="map-container">
+    <div class="farmer-map" id="farmerMap">
+        <div class="map-farmer" style="top: 20%; left: 30%;" onclick="showFarmerDetails('Green Valley Farm')">
+            Green Valley Farm
+        </div>
+        <div class="map-farmer" style="top: 60%; left: 50%;" onclick="showFarmerDetails('Sunny Acres')">
+            Sunny Acres
+        </div>
+        <div class="map-farmer" style="top: 40%; left: 70%;" onclick="showFarmerDetails('Eco Garden')">
+            Eco Garden
+        </div>
+        <div class="map-farmer" style="top: 80%; left: 25%;" onclick="showFarmerDetails('Organic Hills')">
+            Organic Hills
+        </div>
+        <div class="map-farmer" style="top: 30%; left: 80%;" onclick="showFarmerDetails('Fresh Fields')">
+            Fresh Fields
+        </div>
+    </div>
+</div>
+
+<div class="products-grid" id="farmersGrid"></div>
+
+                    <!-- Farmers will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page-section">
+        <section class="about-content">
+            <div class="container">
+                <h2 class="section-title">About FreshConnect</h2>
+                <div style="max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 4rem;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; color: #666;">
+                        FreshConnect is revolutionizing the way people access fresh, local produce. We bridge the gap between local farmers and consumers, creating a sustainable ecosystem that benefits everyone involved.
+                    </p>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>Our Story</h3>
+                        <p>Founded in 2020 with a mission to support local agriculture and provide fresh, healthy food directly from farm to table. We started with 50 farmers and now support over 2,500 farming families.</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>To create a transparent, sustainable food system that empowers farmers, delights customers, and protects our environment for future generations.</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>A world where everyone has access to fresh, locally-grown food, and farmers are fairly compensated for their hard work and dedication.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 4rem; text-align: center;">
+                    <h3 style="margin-bottom: 2rem; font-size: 2rem; color: #2d5a27;">Why Choose Local?</h3>
+                    <div class="about-grid">
+                        <div class="about-card">
+                            <div class="about-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h4>Environmental Impact</h4>
+                            <p>Reduce carbon footprint by 60% compared to imported produce. Support biodiversity and sustainable farming practices.</p>
+                        </div>
+                        
+                        <div class="about-card">
+                            <div class="about-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h4>Health Benefits</h4>
+                            <p>Get maximum nutrition from produce harvested at peak ripeness. No long transportation means fresher, more nutritious food.</p>
+                        </div>
+                        
+                        <div class="about-card">
+                            <div class="about-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h4>Community Support</h4>
+                            <p>Strengthen local economy and build relationships with farmers. Support fair wages and ethical farming practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page-section">
+        <section class="contact-content">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                
+                <div class="about-grid" style="margin-bottom: 4rem;">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Call Us</h3>
+                        <p>+91 40 1234 5678</p>
+                        <p>Mon-Sat: 8 AM - 8 PM</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email Us</h3>
+                        <p>hello@freshconnect.com</p>
+                        <p>support@freshconnect.com</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Visit Us</h3>
+                        <p>123 Green Street,</p>
+                        <p>Secunderabad, Telangana 500003</p>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="submitContactForm(event)">
+                    <h3 style="text-align: center; margin-bottom: 2rem; color: #2d5a27;">Send Us a Message</h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login')">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #2d5a27;">Welcome Back</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+                <p style="text-align: center;">
+                    Don't have an account? 
+                    <a href="#" onclick="closeModal('login'); openModal('signup')" style="color: #4CAF50;">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signup')">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #2d5a27;">Join FreshConnect</h2>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number</label>
+                    <input type="tel" id="signupPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </button>
+                <p style="text-align: center;">
+                    Already have an account? 
+                    <a href="#" onclick="closeModal('signup'); openModal('login')" style="color: #4CAF50;">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Farmer Signup Modal -->
+    <div id="farmerSignupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('farmer-signup')">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #2d5a27;">Join as a Farmer</h2>
+            <form onsubmit="handleFarmerSignup(event)">
+                <script>
+                    function handleFarmerSignup(event) {
+                        event.preventDefault(); // Prevent page reload
+
+                        // Collect form data (optional - you can send this to backend later)
+                        const farmer = {
+                            name: document.getElementById('farmerName').value,
+                            farmName: document.getElementById('farmName').value,
+                            email: document.getElementById('farmerEmail').value,
+                            phone: document.getElementById('farmerPhone').value,
+                            location: document.getElementById('farmLocation').value,
+                            size: document.getElementById('farmSize').value,
+                            crops: document.getElementById('cropTypes').value
+                        };
+
+                        console.log("Farmer Application Submitted:", farmer);
+
+                        // After submit → redirect to AI Crop Health Monitor
+                        window.location.href = "ai-crop-monitor.html"; 
+                    }
+                </script>
+                <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crop Health Monitor - FreshConnect</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tensorflow/4.2.0/tf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #2d5a27;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            color: #2d5a27;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+        }
+
+        .camera-preview {
+            width: 100%;
+            height: 300px;
+            background: #f5f5f5;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #ddd;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .camera-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .analysis-results {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #4CAF50;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 1rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4CAF50;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .weather-widget {
+            background: linear-gradient(135deg, #64b5f6, #42a5f5);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .weather-current {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .weather-temp {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .weather-icon {
+            font-size: 4rem;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .alert-banner {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .weather-current {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>
+                <i class="fas fa-leaf"></i>
+                AI Crop Health Monitor
+            </h1>
+            <p>Advanced computer vision and machine learning for precision agriculture</p>
+        </div>
+
+        <!-- Alert Banner -->
+        <div class="alert-banner" id="alertBanner">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+                <strong>Weather Alert:</strong> High humidity detected - increased fungal disease risk. Monitor crops closely.
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <!-- Plant Disease Detection -->
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="feature-title">Disease Detection</div>
+                </div>
+                
+                <p style="color: #666; margin-bottom: 1.5rem;">
+                    Real-time plant disease identification using computer vision AI
+                </p>
+
+                <div class="camera-preview" id="cameraPreview">
+                    <div style="text-align: center; color: #999;">
+                        <i class="fas fa-camera" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>Click to start camera or upload image</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <button class="btn" onclick="startCamera()">
+                        <i class="fas fa-video"></i>
+                        Start Camera
+                    </button>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="analyzeUploadedImage(event)">
+                    <button class="btn btn-secondary" onclick="document.getElementById('imageUpload').click()">
+                        <i class="fas fa-upload"></i>
+                        Upload Image
+                    </button>
+                </div>
+
+                <button class="btn" onclick="captureAndAnalyze()" id="analyzeBtn" disabled>
+                    <i class="fas fa-search"></i>
+                    Analyze Plant Health
+                </button>
+
+                <div class="loading" id="analysisLoading">
+                    <div class="spinner"></div>
+                    <p>AI analyzing plant health...</p>
+                </div>
+
+                <div class="analysis-results hidden" id="analysisResults">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+            <!-- Weather Integration -->
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <div class="feature-title">Smart Weather Monitor</div>
+                </div>
+
+                <p style="color: #666; margin-bottom: 1.5rem;">
+                    AI-powered weather analysis for crop protection
+                </p>
+
+                <div class="weather-widget">
+                    <div class="weather-current">
+                        <div>
+                            <div class="weather-temp" id="currentTemp">26°C</div>
+                            <div style="font-size: 1.2rem;" id="weatherCondition">Partly Cloudy</div>
+                        </div>
+                        <div class="weather-icon" id="weatherIcon">🌤️</div>
+                    </div>
+                    <div class="weather-details">
+                        <div>Humidity: <span id="humidity">68%</span></div>
+                        <div>Wind: <span id="windSpeed">12 km/h</span></div>
+                        <div>UV Index: <span id="uvIndex">6</span></div>
+                        <div>Rain: <span id="rainChance">15%</span></div>
+                    </div>
+                </div>
+
+                <div id="weatherInsights" class="analysis-results">
+                    <h4 style="color: #2d5a27; margin-bottom: 1rem;">AI Weather Insights</h4>
+                    <ul style="color: #666; line-height: 1.6;">
+                        <li>High humidity increases fungal disease risk - monitor leaves closely</li>
+                        <li>Moderate UV levels are optimal for photosynthesis</li>
+                        <li>Light wind helps with pollination and reduces pest buildup</li>
+                        <li>Low rain probability - irrigation may be needed tomorrow</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Yield Prediction -->
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="feature-title">AI Yield Predictor</div>
+                </div>
+
+                <p style="color: #666; margin-bottom: 1.5rem;">
+                    Machine learning powered harvest forecasting
+                </p>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #2d5a27;">
+                        Select Crop Type:
+                    </label>
+                    <select id="cropType" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;">
+                        <option value="tomatoes">Tomatoes</option>
+                        <option value="carrots">Carrots</option>
+                        <option value="lettuce">Lettuce</option>
+                        <option value="peppers">Bell Peppers</option>
+                        <option value="onions">Onions</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #2d5a27;">
+                        Farm Area (acres):
+                    </label>
+                    <input type="number" id="farmArea" value="2.5" min="0.1" step="0.1" 
+                           style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;">
+                </div>
+
+                <button class="btn" onclick="predictYield()">
+                    <i class="fas fa-magic"></i>
+                    Predict Yield
+                </button>
+
+                <div class="loading" id="yieldLoading">
+                    <div class="spinner"></div>
+                    <p>AI calculating yield prediction...</p>
+                </div>
+
+                <div class="analysis-results hidden" id="yieldResults">
+                    <!-- Yield prediction results -->
+                </div>
+            </div>
+            <!-- AI Assistant -->
+            <div class="feature-card" style="grid-column: 1 / -1;">
+                <div class="feature-header">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="feature-title">FarmBot AI Assistant</div>
+                </div>
+
+                <div id="chatContainer" style="background: #f8f9fa; border-radius: 15px; height: 400px; display: flex; flex-direction: column;">
+                    <div id="chatMessages" style="flex: 1; padding: 1rem; overflow-y: auto;">
+                        <div class="bot-message" style="display: flex; gap: 10px; margin-bottom: 1rem;">
+                            <div style="width: 35px; height: 35px; background: #4CAF50; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                🤖
+                            </div>
+                            <div style="background: white; padding: 12px 16px; border-radius: 15px; max-width: 80%; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                Hello! I'm your AI farming assistant. I can help with crop analysis, disease identification, weather insights, and market predictions. What would you like to know?
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding: 1rem; border-top: 1px solid #e0e0e0; background: white; border-radius: 0 0 15px 15px;">
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="chatInput" placeholder="Ask about crop health, weather, prices, or farming advice..." 
+                                   style="flex: 1; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 25px; outline: none; font-size: 1rem;"
+                                   onkeypress="handleChatKeyPress(event)">
+                            <button class="btn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentStream = null;
+        let healthChart = null;
+        let priceChart = null;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+            startRealTimeUpdates();
+            setupTensorFlow();
+            console.log('AI Crop Health Monitor initialized successfully');
+        });
+
+        // TensorFlow setup for plant disease detection
+        async function setupTensorFlow() {
+            try {
+                console.log('Setting up TensorFlow.js for plant disease detection...');
+                // In a real implementation, you would load a pre-trained model here
+                // const model = await tf.loadLayersModel('/path-to-your-model.json');
+                console.log('TensorFlow.js ready for image analysis');
+            } catch (error) {
+                console.error('Error setting up TensorFlow:', error);
+            }
+        }
+
+        // Camera functions
+        async function startCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: 'environment' } // Use back camera on mobile
+                });
+                currentStream = stream;
+                
+                const preview = document.getElementById('cameraPreview');
+                const video = document.createElement('video');
+                video.srcObject = stream;
+                video.autoplay = true;
+                video.playsInline = true;
+                video.style.width = '100%';
+                video.style.height = '100%';
+                video.style.objectFit = 'cover';
+                video.style.borderRadius = '15px';
+                
+                preview.innerHTML = '';
+                preview.appendChild(video);
+                
+                document.getElementById('analyzeBtn').disabled = false;
+                
+                // Add capture overlay
+                const overlay = document.createElement('div');
+                overlay.style.position = 'absolute';
+                overlay.style.top = '50%';
+                overlay.style.left = '50%';
+                overlay.style.transform = 'translate(-50%, -50%)';
+                overlay.style.width = '200px';
+                overlay.style.height = '200px';
+                overlay.style.border = '3px solid #4CAF50';
+                overlay.style.borderRadius = '15px';
+                overlay.style.pointerEvents = 'none';
+                overlay.innerHTML = '<div style="position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: #4CAF50; color: white; padding: 5px 15px; border-radius: 15px; font-size: 0.9rem;">Focus on plant</div>';
+                preview.appendChild(overlay);
+                
+            } catch (error) {
+                console.error('Camera access error:', error);
+                alert('Camera access is required for plant analysis. Please allow camera permissions.');
+            }
+        }
+
+        function analyzeUploadedImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('cameraPreview');
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '15px';
+                
+                preview.innerHTML = '';
+                preview.appendChild(img);
+                
+                document.getElementById('analyzeBtn').disabled = false;
+                
+                // Auto-analyze after upload
+                setTimeout(() => {
+                    captureAndAnalyze();
+                }, 1000);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function captureAndAnalyze() {
+            const loading = document.getElementById('analysisLoading');
+            const results = document.getElementById('analysisResults');
+            
+            loading.style.display = 'block';
+            results.classList.add('hidden');
+            
+            // Simulate AI analysis with realistic timing
+            setTimeout(() => {
+                performPlantAnalysis();
+                loading.style.display = 'none';
+                results.classList.remove('hidden');
+                
+                // Stop camera after analysis
+                if (currentStream) {
+                    currentStream.getTracks().forEach(track => track.stop());
+                    currentStream = null;
+                }
+            }, 3000);
+        }
+
+        function performPlantAnalysis() {
+            const diseases = [
+                {
+                    name: "Healthy Plant",
+                    confidence: 92,
+                    severity: "None",
+                    color: "#4CAF50",
+                    icon: "check-circle",
+                    description: "Plant appears healthy with good leaf color and structure",
+                    recommendations: [
+                        "Continue current care routine",
+                        "Monitor for any changes in leaf color",
+                        "Maintain consistent watering schedule",
+                        "Consider organic fertilizer application"
+                    ]
+                },
+                {
+                    name: "Early Blight",
+                    confidence: 87,
+                    severity: "Moderate",
+                    color: "#FF9800",
+                    icon: "exclamation-triangle",
+                    description: "Fungal infection causing dark spots with concentric rings on leaves",
+                    recommendations: [
+                        "Apply copper-based fungicide immediately",
+                        "Remove and dispose of infected leaves",
+                        "Improve air circulation around plants",
+                        "Avoid overhead watering",
+                        "Apply preventive fungicide spray weekly"
+                    ]
+                },
+                {
+                    name: "Bacterial Leaf Spot",
+                    confidence: 78,
+                    severity: "Mild",
+                    color: "#2196F3",
+                    icon: "info-circle",
+                    description: "Bacterial infection causing small dark spots on leaves",
+                    recommendations: [
+                        "Apply copper bactericide spray",
+                        "Remove affected foliage immediately",
+                        "Ensure proper plant spacing",
+                        "Water at soil level to avoid leaf wetness",
+                        "Monitor daily for spread"
+                    ]
+                }
+            ];
+            
+            const result = diseases[Math.floor(Math.random() * diseases.length)];
+            
+            const resultsDiv = document.getElementById('analysisResults');
+            resultsDiv.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem;">
+                    <div style="width: 50px; height: 50px; background: ${result.color}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+                        <i class="fas fa-${result.icon}"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; color: #2d5a27; font-size: 1.3rem;">${result.name}</h3>
+                        <p style="margin: 0; color: #666;">Confidence: ${result.confidence}% | Severity: ${result.severity}</p>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: #2d5a27; margin-bottom: 0.5rem;">Analysis Details</h4>
+                    <p style="color: #666; line-height: 1.6;">${result.description}</p>
+                </div>
+                
+                <div>
+                    <h4 style="color: #2d5a27; margin-bottom: 0.5rem;">Recommended Actions</h4>
+                    <ul style="color: #666; line-height: 1.6; padding-left: 1.5rem;">
+                        ${result.recommendations.map(rec => `<li>${rec}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(76, 175, 80, 0.1); border-radius: 10px; border-left: 4px solid #4CAF50;">
+                    <strong style="color: #2d5a27;">AI Insight:</strong>
+                    <span style="color: #666;">Based on image analysis and current weather conditions, this diagnosis has high accuracy. Monitor plant daily and follow recommendations.</span>
+                </div>
+            `;
+        }
+
+        // Chart initialization
+        function initializeCharts() {
+            // Health monitoring chart
+            const healthCtx = document.getElementById('healthChart').getContext('2d');
+            healthChart = new Chart(healthCtx, {
+                type: 'line',
+                data: {
+                    labels: ['6 AM', '9 AM', '12 PM', '3 PM', '6 PM', '9 PM'],
+                    datasets: [{
+                        label: 'Plant Health Score',
+                        data: [92, 94, 96, 95, 93, 94],
+                        borderColor: '#4CAF50',
+                        backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 80,
+                            max: 100
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Price chart
+            const priceCtx = document.getElementById('priceChart').getContext('2d');
+            priceChart = new Chart(priceCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Current', 'Forecast'],
+                    datasets: [{
+                        label: 'Price (₹/kg)',
+                        data: [32, 35, 33, 36, 38, 42],
+                        borderColor: '#2196F3',
+                        backgroundColor: 'rgba(33, 150, 243, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Yield prediction
+        async function predictYield() {
+            const cropType = document.getElementById('cropType').value;
+            const farmArea = parseFloat(document.getElementById('farmArea').value);
+            
+            if (!farmArea || farmArea <= 0) {
+                alert('Please enter a valid farm area');
+                return;
+            }
+            
+            const loading = document.getElementById('yieldLoading');
+            const results = document.getElementById('yieldResults');
+            
+            loading.style.display = 'block';
+            results.classList.add('hidden');
+            
+            // Simulate ML processing
+            setTimeout(() => {
+                calculateYieldPrediction(cropType, farmArea);
+                loading.style.display = 'none';
+                results.classList.remove('hidden');
+            }, 2500);
+        }
+
+        function calculateYieldPrediction(crop, area) {
+            const yieldData = {
+                tomatoes: { baseYield: 25, unit: 'tons', price: 38 },
+                carrots: { baseYield: 20, unit: 'tons', price: 45 },
+                lettuce: { baseYield: 15, unit: 'tons', price: 55 },
+                peppers: { baseYield: 18, unit: 'tons', price: 65 },
+                onions: { baseYield: 30, unit: 'tons', price: 28 }
+            };
+            
+            const data = yieldData[crop];
+            const weatherFactor = 0.85 + (Math.random() * 0.3); // 85-115% based on weather
+            const soilFactor = 0.9 + (Math.random() * 0.2); // 90-110% based on soil
+            const predictedYield = (data.baseYield * area * weatherFactor * soilFactor).toFixed(1);
+            const revenue = (predictedYield * data.price * 1000).toLocaleString(); // Convert to kg
+            const confidence = 78 + Math.floor(Math.random() * 15);
+            
+            const resultsDiv = document.getElementById('yieldResults');
+            resultsDiv.innerHTML = `
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="font-size: 3rem; font-weight: bold; color: #4CAF50; margin-bottom: 0.5rem;">
+                        ${predictedYield} ${data.unit}
+                    </div>
+                    <div style="font-size: 1.2rem; color: #666;">
+                        Predicted yield for ${area} acres of ${crop}
+                    </div>
+                    <div style="font-size: 1rem; color: #2196F3; margin-top: 0.5rem;">
+                        ${confidence}% Confidence Level
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="background: #e8f5e8; padding: 1rem; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 1.3rem; font-weight: bold; color: #4CAF50;">₹${revenue}</div>
+                        <div style="font-size: 0.9rem; color: #666;">Est. Revenue</div>
+                    </div>
+                    <div style="background: #e3f2fd; padding: 1rem; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 1.3rem; font-weight: bold; color: #2196F3;">${getHarvestDays(crop)}</div>
+                        <div style="font-size: 0.9rem; color: #666;">Days to Harvest</div>
+                    </div>
+                    <div style="background: #fff3e0; padding: 1rem; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 1.3rem; font-weight: bold; color: #FF9800;">${(predictedYield * 0.15).toFixed(1)} ${data.unit}</div>
+                        <div style="font-size: 0.9rem; color: #666;">Premium Grade</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 style="color: #2d5a27; margin-bottom: 1rem;">AI Insights & Recommendations</h4>
+                    <ul style="color: #666; line-height: 1.8; padding-left: 1.5rem;">
+                        <li><strong>Optimal harvest window:</strong> ${getOptimalHarvest(crop)}</li>
+                        <li><strong>Key growth factors:</strong> ${getGrowthFactors(crop)}</li>
+                        <li><strong>Market timing:</strong> ${getMarketTiming(crop)}</li>
+                        <li><strong>Quality enhancement:</strong> ${getQualityTips(crop)}</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(76, 175, 80, 0.1); border-radius: 10px; border-left: 4px solid #4CAF50;">
+                    <strong style="color: #2d5a27;">AI Recommendation:</strong>
+                    <span style="color: #666;">Based on current weather patterns and soil analysis, your ${crop} crop shows excellent potential. Consider implementing drip irrigation to maximize yield quality.</span>
+                </div>
+            `;
+        }
+
+        function getHarvestDays(crop) {
+            const days = {
+                tomatoes: '85-95 days',
+                carrots: '70-80 days', 
+                lettuce: '45-60 days',
+                peppers: '90-100 days',
+                onions: '100-120 days'
+            };
+            return days[crop] || '90 days';
+        }
+
+        function getOptimalHarvest(crop) {
+            const harvest = {
+                tomatoes: 'Early morning when fruits are firm and fully colored',
+                carrots: 'Late afternoon when sugar content peaks',
+                lettuce: 'Early morning for maximum crispness',
+                peppers: 'When fruits reach full size but before over-ripening',
+                onions: 'When tops begin to fall over and dry'
+            };
+            return harvest[crop] || 'Monitor daily for optimal ripeness';
+        }
+
+        function getGrowthFactors(crop) {
+            const factors = {
+                tomatoes: 'Consistent moisture, calcium availability, pruning',
+                carrots: 'Deep, loose soil, even moisture, thinning',
+                lettuce: 'Cool temperatures, adequate nitrogen, succession planting',
+                peppers: 'Warm temperatures, phosphorus, consistent watering',
+                onions: 'Long day length, sulfur content, weed control'
+            };
+            return factors[crop] || 'Soil quality, water, and nutrients';
+        }
+
+        function getMarketTiming(crop) {
+            const timing = {
+                tomatoes: 'Peak demand in 2-3 weeks, price expected to rise 8%',
+                carrots: 'Steady demand, consider storage for winter premium',
+                lettuce: 'High demand for organic, harvest in smaller batches',
+                peppers: 'Export opportunities increasing, premium for red varieties',
+                onions: 'Storage crop - hold for 3-4 months for best prices'
+            };
+            return timing[crop] || 'Monitor market trends weekly';
+        }
+
+        function getQualityTips(crop) {
+            const tips = {
+                tomatoes: 'Calcium foliar spray prevents blossom end rot',
+                carrots: 'Consistent moisture prevents cracking and splitting',
+                lettuce: 'Harvest before bolting, keep cool during transport',
+                peppers: 'Allow color development on plant for premium grade',
+                onions: 'Proper curing extends storage life and quality'
+            };
+            return tips[crop] || 'Focus on consistent growing conditions';
+        }
+
+        // Real-time updates
+        function startRealTimeUpdates() {
+            setInterval(() => {
+                // Update health metrics
+                const healthScore = document.getElementById('healthScore');
+                const currentScore = parseInt(healthScore.textContent);
+                const newScore = currentScore + (Math.random() > 0.5 ? 1 : -1);
+                healthScore.textContent = Math.max(85, Math.min(98, newScore)) + '%';
+                
+                // Update growth rate
+                const growthRate = document.getElementById('growthRate');
+                const newGrowth = (2.0 + Math.random() * 0.6).toFixed(1);
+                growthRate.textContent = '+' + newGrowth;
+                
+                // Update weather data
+                updateWeatherData();
+                
+                // Update chart data
+                if (healthChart) {
+                    const newData = healthChart.data.datasets[0].data;
+                    newData.shift();
+                    newData.push(Math.max(85, Math.min(98, 94 + Math.random() * 4 - 2)));
+                    healthChart.update('none');
+                }
+            }, 5000);
+        }
+
+        function updateWeatherData() {
+            const conditions = [
+                { temp: 26, icon: '🌤️', condition: 'Partly Cloudy', humidity: 68 },
+                { temp: 24, icon: '☁️', condition: 'Cloudy', humidity: 72 },
+                { temp: 28, icon: '☀️', condition: 'Sunny', humidity: 62 },
+                { temp: 25, icon: '🌦️', condition: 'Light Rain', humidity: 85 }
+            ];
+            
+            if (Math.random() > 0.8) {
+                const weather = conditions[Math.floor(Math.random() * conditions.length)];
+                document.getElementById('currentTemp').textContent = weather.temp + '°C';
+                document.getElementById('weatherIcon').textContent = weather.icon;
+                document.getElementById('weatherCondition').textContent = weather.condition;
+                document.getElementById('humidity').textContent = weather.humidity + '%';
+            }
+        }
+
+        function refreshMetrics() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                // Update all metrics
+                document.getElementById('healthScore').textContent = (88 + Math.random() * 10).toFixed(0) + '%';
+                document.getElementById('growthRate').textContent = '+' + (1.8 + Math.random() * 0.8).toFixed(1);
+                document.getElementById('yieldPrediction').textContent = (7.5 + Math.random() * 1.4).toFixed(1) + 't';
+                
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 2000);
+        }
+
+        function updateMarketData() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                if (priceChart) {
+                    const newPrice = 35 + Math.random() * 10;
+                    priceChart.data.datasets[0].data[priceChart.data.datasets[0].data.length - 1] = newPrice;
+                    priceChart.update();
+                }
+                
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        // AI Chat functionality
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            setTimeout(() => {
+                addTypingIndicator();
+                setTimeout(() => {
+                    removeTypingIndicator();
+                    const response = generateAIResponse(message.toLowerCase());
+                    addMessage(response, 'bot');
+                }, 1000 + Math.random() * 2000);
+            }, 500);
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function addMessage(message, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = sender + '-message';
+            messageDiv.style.display = 'flex';
+            messageDiv.style.gap = '10px';
+            messageDiv.style.marginBottom = '1rem';
+            
+            if (sender === 'user') {
+                messageDiv.style.flexDirection = 'row-reverse';
+                messageDiv.innerHTML = `
+                    <div style="width: 35px; height: 35px; background: #2196F3; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">
+                        👤
+                    </div>
+                    <div style="background: #2196F3; color: white; padding: 12px 16px; border-radius: 15px; max-width: 70%; word-wrap: break-word;">
+                        ${message}
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div style="width: 35px; height: 35px; background: #4CAF50; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">
+                        🤖
+                    </div>
+                    <div style="background: white; padding: 12px 16px; border-radius: 15px; max-width: 80%; word-wrap: break-word; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                        ${message}
+                    </div>
+                `;
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const messagesContainer = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typing-indicator';
+            typingDiv.style.display = 'flex';
+            typingDiv.style.gap = '10px';
+            typingDiv.style.marginBottom = '1rem';
+            
+            typingDiv.innerHTML = `
+                <div style="width: 35px; height: 35px; background: #4CAF50; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                    🤖
+                </div>
+                <div style="background: white; padding: 12px 16px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <div style="display: flex; gap: 4px;">
+                        <div style="width: 8px; height: 8px; background: #ccc; border-radius: 50%; animation: typing 1.5s infinite;"></div>
+                        <div style="width: 8px; height: 8px; background: #ccc; border-radius: 50%; animation: typing 1.5s infinite 0.2s;"></div>
+                        <div style="width: 8px; height: 8px; background: #ccc; border-radius: 50%; animation: typing 1.5s infinite 0.4s;"></div>
+                    </div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        function generateAIResponse(message) {
+            const responses = {
+                disease: "I can help identify plant diseases! Use the Disease Detection feature above to take a photo of your plant. I analyze leaf color, spots, and growth patterns using computer vision AI to provide accurate diagnosis and treatment recommendations.",
+                
+                weather: "Current conditions show 26°C with 68% humidity - good for most crops! However, the high humidity increases fungal disease risk. I recommend monitoring your plants daily and ensuring good air circulation.",
+                
+                price: "Based on real-time market analysis, tomato prices are trending upward (+8% this week). Current rate is ₹38/kg with forecast of ₹42/kg in 30 days. This is an excellent time to plan your harvest!",
+                
+                yield: "For accurate yield predictions, use the AI Yield Predictor above! I analyze your farm size, crop type, current weather patterns, and soil conditions to give you precise estimates with confidence levels.",
+                
+                water: "Smart irrigation is crucial! Based on current soil moisture (68%) and weather forecast, your next watering should be tomorrow at 6 AM. The AI system can save you 2.3L of water daily while maintaining optimal plant health.",
+                
+                healthy: "Your plant health metrics look excellent! Current health score is 94% with consistent growth rate of +2.3. Keep maintaining your current care routine - the AI monitoring shows everything is on track.",
+                
+                help: "I can assist with: 🔬 Plant disease identification, 📈 Yield predictions, 💰 Market price forecasting, 🌦️ Weather analysis, 💧 Irrigation optimization, and 🌱 General farming advice. What would you like to explore?",
+                
+                default: [
+                    "I'm analyzing thousands of data points from satellite imagery, weather stations, and market trends to give you actionable insights. What specific aspect of your farming would you like to optimize?",
+                    "As your AI farming assistant, I combine computer vision, machine learning, and real-time data to help you make better decisions. Tell me about your current farming challenges!",
+                    "I can process plant images in seconds, predict yields with 85%+ accuracy, and forecast market prices 30 days ahead. How can I help improve your farm's productivity today?"
+                ]
+            };
+            
+            // Check for keywords
+            for (const keyword in responses) {
+                if (message.includes(keyword) && keyword !== 'default') {
+                    return responses[keyword];
+                }
+            }
+            
+            // Return random default response
+            return responses.default[Math.floor(Math.random() * responses.default.length)];
+        }
+    </script>
+
+    <style>
+        @keyframes typing {
+            0%, 60%, 100% {
+                opacity: 0.3;
+                transform: translateY(0);
+            }
+            30% {
+                opacity: 1;
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+
+                <div class="form-group">
+                    <label for="farmerName">Full Name</label>
+                    <input type="text" id="farmerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="farmName">Farm Name</label>
+                    <input type="text" id="farmName" required>
+                </div>
+                <div class="form-group">
+                    <label for="farmerEmail">Email Address</label>
+                    <input type="email" id="farmerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="farmerPhone">Phone Number</label>
+                    <input type="tel" id="farmerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="farmLocation">Farm Location</label>
+                    <input type="text" id="farmLocation" placeholder="City, State" required>
+                </div>
+                <div class="form-group">
+                    <label for="farmSize">Farm Size (in acres)</label>
+                    <input type="number" id="farmSize" min="0.1" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="cropTypes">Primary Crops</label>
+                    <input type="text" id="cropTypes" placeholder="e.g., Tomatoes, Carrots, Lettuce" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                    <i class="fas fa-tractor"></i>
+                    Submit Application
+                </button>
+                <p style="text-align: center; font-size: 0.9rem; color: #666;">
+                    We'll review your application and get back to you within 2-3 business days.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button onclick="toggleCart()" style="background: none; border: none; font-size: 1.5rem; color: #666; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be populated here -->
+        </div>
+        <div class="cart-total">
+            <div style="font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem;">
+                Total: ₹<span id="cartTotal">0</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;" onclick="proceedToCheckout()">
+                <i class="fas fa-credit-card"></i>
+                Proceed to Checkout
+            </button>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="clearCart()">
+                Clear Cart
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let cart = [];
+        let currentPage = 'home';
+        let isLoggedIn = false;
+        let currentUser = null;
+
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: "Organic Carrots",
+                farmer: "Green Valley Farm",
+                distance: "2.5 km",
+                price: 45,
+                category: "vegetables",
+                type: "organic",
+                rating: 5,
+                reviews: 127,
+                icon: "fas fa-carrot",
+                description: "Fresh, crunchy organic carrots grown without pesticides"
+            },
+            {
+                id: 2,
+                name: "Fresh Tomatoes",
+                farmer: "Sunny Acres Farm",
+                distance: "1.8 km",
+                price: 35,
+                category: "vegetables",
+                type: "organic",
+                rating: 4,
+                reviews: 89,
+                icon: "fas fa-apple-alt",
+                description: "Juicy red tomatoes perfect for salads and cooking"
+            },
+            {
+                id: 3,
+                name: "Leafy Greens Mix",
+                farmer: "Eco Garden",
+                distance: "3.2 km",
+                price: 55,
+                category: "vegetables",
+                type: "organic",
+                rating: 5,
+                reviews: 203,
+                icon: "fas fa-seedling",
+                description: "Fresh mix of spinach, lettuce, and kale"
+            },
+            {
+                id: 4,
+                name: "Farm Fresh Milk",
+                farmer: "Dairy Valley",
+                distance: "4.1 km",
+                price: 28,
+                category: "dairy",
+                type: "organic",
+                rating: 5,
+                reviews: 156,
+                icon: "fas fa-glass-whiskey",
+                description: "Pure, fresh milk from grass-fed cows"
+            },
+            {
+                id: 5,
+                name: "Organic Apples",
+                farmer: "Hill View Orchards",
+                distance: "5.3 km",
+                price: 80,
+                category: "fruits",
+                type: "organic",
+                rating: 4,
+                reviews: 94,
+                icon: "fas fa-apple-alt",
+                description: "Crisp, sweet organic apples straight from the orchard"
+            },
+            {
+                id: 6,
+                name: "Fresh Herbs Bundle",
+                farmer: "Herb Heaven",
+                distance: "1.9 km",
+                price: 25,
+                category: "herbs",
+                type: "organic",
+                rating: 5,
+                reviews: 78,
+                icon: "fas fa-leaf",
+                description: "Fresh basil, cilantro, and mint bundle"
+            },
+            {
+                id: 7,
+                name: "Organic Rice",
+                farmer: "Golden Fields",
+                distance: "8.2 km",
+                price: 65,
+                category: "grains",
+                type: "organic",
+                rating: 4,
+                reviews: 145,
+                icon: "fas fa-seedling",
+                description: "Premium basmati rice grown organically"
+            },
+            {
+                id: 8,
+                name: "Fresh Eggs",
+                farmer: "Free Range Farm",
+                distance: "3.7 km",
+                price: 42,
+                category: "dairy",
+                type: "organic",
+                rating: 5,
+                reviews: 132,
+                icon: "fas fa-egg",
+                description: "Farm fresh eggs from free-range chickens"
+            },
+            {
+                id: 9,
+                name: "Seasonal Berries",
+                farmer: "Berry Bliss Farm",
+                distance: "6.1 km",
+                price: 120,
+                category: "fruits",
+                type: "organic",
+                rating: 5,
+                reviews: 67,
+                icon: "fas fa-seedling",
+                description: "Mixed seasonal berries - strawberries, blueberries"
+            },
+            {
+                id: 10,
+                name: "Organic Honey",
+                farmer: "Bee Happy Farm",
+                distance: "4.8 km",
+                price: 180,
+                category: "herbs",
+                type: "organic",
+                rating: 5,
+                reviews: 89,
+                icon: "fas fa-heart",
+                description: "Pure, raw organic honey from local beehives"
+            }
+        ];
+
+        // Sample farmer data
+        const farmers = [
+            {
+                id: 1,
+                name: "Raj Patel",
+                farmName: "Green Valley Farm",
+                location: "Secunderabad, 2.5 km away",
+                speciality: "Organic Vegetables",
+                experience: "15 years",
+                rating: 4.9,
+                products: ["Carrots", "Tomatoes", "Onions", "Potatoes"],
+                description: "Passionate about sustainable farming and growing chemical-free vegetables for healthy communities.",
+                phone: "+91 98765 43210",
+                email: "raj@greenvalley.com"
+            },
+            {
+                id: 2,
+                name: "Sunita Sharma",
+                farmName: "Sunny Acres Farm",
+                location: "Hyderabad, 1.8 km away",
+                speciality: "Fruits & Berries",
+                experience: "12 years",
+                rating: 4.8,
+                products: ["Apples", "Oranges", "Berries", "Mangoes"],
+                description: "Third generation farmer focused on growing premium quality fruits using traditional organic methods.",
+                phone: "+91 87654 32109",
+                email: "sunita@sunnyacres.com"
+            },
+            {
+                id: 3,
+                name: "Kumar Singh",
+                farmName: "Eco Garden",
+                location: "Kompally, 3.2 km away",
+                speciality: "Leafy Greens",
+                experience: "8 years",
+                rating: 5.0,
+                products: ["Spinach", "Lettuce", "Kale", "Herbs"],
+                description: "Innovative farmer using hydroponic systems to grow the freshest leafy greens year-round.",
+                phone: "+91 76543 21098",
+                email: "kumar@ecogarden.com"
+            },
+            {
+                id: 4,
+                name: "Lakshmi Reddy",
+                farmName: "Organic Hills",
+                location: "Medchal, 7.1 km away",
+                speciality: "Grains & Pulses",
+                experience: "20 years",
+                rating: 4.7,
+                products: ["Rice", "Wheat", "Lentils", "Millets"],
+                description: "Dedicated to preserving traditional farming methods and growing ancient grains for modern health.",
+                phone: "+91 65432 10987",
+                email: "lakshmi@organichills.com"
+            },
+            {
+                id: 5,
+                name: "Arjun Rao",
+                farmName: "Fresh Fields",
+                location: "Shamirpet, 5.9 km away",
+                speciality: "Dairy Products",
+                experience: "10 years",
+                rating: 4.9,
+                products: ["Milk", "Yogurt", "Cheese", "Ghee"],
+                description: "Family-owned dairy farm committed to animal welfare and producing pure, fresh dairy products.",
+                phone: "+91 54321 09876",
+                email: "arjun@freshfields.com"
+            }
+        ];
+
+        // Navigation functions
+        function showPage(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(page).classList.add('active');
+            currentPage = page;
+            
+            // Load page-specific content
+            switch(page) {
+                case 'products':
+                    loadProducts();
+                    break;
+                case 'farmers':
+                    loadFarmers();
+                    break;
+            }
+            
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('mobile-open');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('mobile-open');
+        }
+
+        // Modal functions
+        function openModal(type) {
+            const modals = {
+                'login': 'loginModal',
+                'signup': 'signupModal',
+                'farmer-signup': 'farmerSignupModal'
+            };
+            
+            document.getElementById(modals[type]).style.display = 'block';
+        }
+
+        function closeModal(type) {
+            const modals = {
+                'login': 'loginModal',
+                'signup': 'signupModal',
+                'farmer-signup': 'farmerSignupModal'
+            };
+            
+            document.getElementById(modals[type]).style.display = 'none';
+        }
+
+        // Authentication functions
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login
+            isLoggedIn = true;
+            currentUser = {
+                name: email.split('@')[0],
+                email: email
+            };
+            
+            closeModal('login');
+            alert('Login successful! Welcome back, ' + currentUser.name);
+            updateUIForLoggedInUser();
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            
+            // Simulate signup
+            isLoggedIn = true;
+            currentUser = {
+                name: name,
+                email: email
+            };
+            
+            closeModal('signup');
+            alert('Account created successfully! Welcome to FreshConnect, ' + name);
+            updateUIForLoggedInUser();
+        }
+
+        function handleFarmerSignup(event) {
+            event.preventDefault();
+            const farmerName = document.getElementById('farmerName').value;
+            const farmName = document.getElementById('farmName').value;
+            
+            closeModal('farmer-signup');
+            alert('Thank you, ' + farmerName + '! Your application for ' + farmName + ' has been submitted. We will review it and contact you within 2-3 business days.');
+        }
+
+        function updateUIForLoggedInUser() {
+            // Update header buttons for logged in user
+            const userActions = document.querySelector('.user-actions');
+            // This could be expanded to show user profile, logout, etc.
+        }
+
+        // Product functions
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => createProductCard(product)).join('');
+        }
+
+        function createProductCard(product) {
+            const stars = '★'.repeat(product.rating) + '☆'.repeat(5 - product.rating);
+            
+            return `
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="${product.icon}"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-farmer">
+                            <i class="fas fa-user"></i>
+                            ${product.farmer} - ${product.distance}
+                        </div>
+                        <div class="product-price">₹${product.price}/kg</div>
+                        <div class="product-badges">
+                            <span class="badge badge-organic">Organic</span>
+                            <span class="badge badge-local">Local</span>
+                        </div>
+                        <div class="rating">
+                            <div class="stars">${stars}</div>
+                            <span>(${product.reviews} reviews)</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">${product.description}</p>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="addToCart(${product.id})">
+                            <i class="fas fa-plus"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Farmer functions
+        function loadFarmers() {
+            const grid = document.getElementById('farmersGrid');
+            grid.innerHTML = farmers.map(farmer => createFarmerCard(farmer)).join('');
+        }
+
+        function createFarmerCard(farmer) {
+            const stars = '★'.repeat(Math.floor(farmer.rating)) + (farmer.rating % 1 ? '½' : '') + '☆'.repeat(Math.floor(5 - farmer.rating));
+            
+            return `
+                <div class="farmer-card">
+                    <div class="farmer-header">
+                        <div class="farmer-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>${farmer.name}</h3>
+                        <h4>${farmer.farmName}</h4>
+                        <div class="rating">
+                            <div class="stars">${stars}</div>
+                            <span>${farmer.rating}</span>
+                        </div>
+                    </div>
+                    <div class="farmer-details">
+                        <div style="margin-bottom: 1rem;">
+                            <strong><i class="fas fa-map-marker-alt"></i> Location:</strong> ${farmer.location}
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <strong><i class="fas fa-leaf"></i> Speciality:</strong> ${farmer.speciality}
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <strong><i class="fas fa-calendar"></i> Experience:</strong> ${farmer.experience}
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <strong><i class="fas fa-seedling"></i> Products:</strong><br>
+                            ${farmer.products.map(product => `<span class="badge badge-organic" style="margin: 2px;">${product}</span>`).join('')}
+                        </div>
+                        <p style="color: #666; margin-bottom: 1.5rem;">${farmer.description}</p>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-primary" onclick="contactFarmer(${farmer.id})">
+                                <i class="fas fa-phone"></i>
+                                Contact
+                            </button>
+                            <button class="btn btn-secondary" onclick="viewFarmerProducts(${farmer.id})">
+                                <i class="fas fa-eye"></i>
+                                View Products
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showFarmerDetails(farmName) {
+            const farmer = farmers.find(f => f.farmName === farmName);
+            if (farmer) {
+                alert(`${farmer.farmName}\nSpecialty: ${farmer.speciality}\nExperience: ${farmer.experience}\nRating: ${farmer.rating}★\n\nClick "Contact" to get in touch!`);
+            }
+        }
+
+        function contactFarmer(farmerId) {
+            const farmer = farmers.find(f => f.id === farmerId);
+            if (farmer) {
+                alert(`Contact ${farmer.name} at ${farmer.farmName}:\n\nPhone: ${farmer.phone}\nEmail: ${farmer.email}\n\n(In a real app, this would open a chat or call interface)`);
+            }
+        }
+
+        function viewFarmerProducts(farmerId) {
+            const farmer = farmers.find(f => f.id === farmerId);
+            if (farmer) {
+                // Filter products by farmer
+                const farmerProducts = products.filter(p => p.farmer === farmer.farmName);
+                showPage('products');
+                // Would filter the products grid to show only this farmer's products
+            }
+        }
+
+        // Cart functions
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCartUI();
+            
+            // Show feedback
+            event.target.innerHTML = '<i class="fas fa-check"></i> Added!';
+            event.target.style.background = 'linear-gradient(135deg, #45a049, #3d8b40)';
+            
+            setTimeout(() => {
+                event.target.innerHTML = '<i class="fas fa-plus"></i> Add to Cart';
+                event.target.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+            }, 1500);
+        }
+
+        function updateCartUI() {
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            document.getElementById('cartCount').textContent = cartCount;
+            document.getElementById('cartTotal').textContent = cartTotal;
+            
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        <i class="${item.icon}"></i>
+                    </div>
+                    <div class="cart-item-details">
+                        <div style="font-weight: bold; color: #2d5a27;">${item.name}</div>
+                        <div style="font-size: 0.9rem; color: #666;">${item.farmer}</div>
+                        <div style="font-weight: bold; color: #4CAF50;">₹${item.price} x ${item.quantity}</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                            <span style="margin: 0 0.5rem;">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                            <button class="quantity-btn" onclick="removeFromCart(${item.id})" style="background: #ff4444; color: white; margin-left: 1rem;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                updateCartUI();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) {
+                alert('Cart is already empty!');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cart = [];
+                updateCartUI();
+                alert('Cart cleared!');
+            }
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty! Add some products first.');
+                return;
+            }
+            
+            if (!isLoggedIn) {
+                alert('Please login to continue with checkout.');
+                openModal('login');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Proceeding to checkout with ${cart.length} items for ₹${total}.\n\n(In a real app, this would redirect to payment gateway)`);
+        }
+
+        // Search functions
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const distance = parseInt(document.getElementById('distanceFilter').value) || Infinity;
+            const type = document.getElementById('typeFilter').value;
+            
+            if (!query && !category && distance === Infinity && !type) {
+                alert('Please enter search criteria');
+                return;
+            }
+            
+            let filteredProducts = products.filter(product => {
+                const matchesQuery = !query || 
+                    product.name.toLowerCase().includes(query) ||
+                    product.farmer.toLowerCase().includes(query) ||
+                    product.description.toLowerCase().includes(query);
+                
+                const matchesCategory = !category || product.category === category;
+                const matchesType = !type || product.type === type;
+                const matchesDistance = parseFloat(product.distance) <= distance;
+                
+                return matchesQuery && matchesCategory && matchesType && matchesDistance;
+            });
+            
+            displaySearchResults(filteredProducts, query);
+        }
+
+        function displaySearchResults(products, query) {
+            const resultsDiv = document.getElementById('searchResults');
+            const resultsGrid = document.getElementById('searchResultsGrid');
+            
+            if (products.length === 0) {
+                resultsDiv.style.display = 'block';
+                resultsGrid.innerHTML = '<p style="text-align: center; color: #666; padding: 2rem;">No products found matching your search criteria. Try adjusting your filters.</p>';
+                return;
+            }
+            
+            resultsDiv.style.display = 'block';
+            resultsGrid.innerHTML = products.map(product => createProductCard(product)).join('');
+            
+            // Update results header
+            const resultsHeader = resultsDiv.querySelector('h3');
+            resultsHeader.textContent = `Search Results (${products.length} items found)`;
+            
+            // Scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Contact form submission
+        function submitContactForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Simulate form submission
+            alert(`Thank you, ${name}! Your message has been sent. We'll get back to you within 24 hours.`);
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load initial content
+            showPage('home');
+            updateCartUI();
+            
+            // Add event listeners for search on Enter key
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(event) {
+                const modals = ['loginModal', 'signupModal', 'farmerSignupModal'];
+                modals.forEach(modalId => {
+                    const modal = document.getElementById(modalId);
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Close cart when clicking outside
+            document.addEventListener('click', function(event) {
+                const cartSidebar = document.getElementById('cartSidebar');
+                const cartIcon = document.querySelector('.cart-icon');
+                
+                if (!cartSidebar.contains(event.target) && !cartIcon.contains(event.target)) {
+                    cartSidebar.classList.remove('open');
+                }
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.15)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.1)';
+                }
+            });
+            
+            
+            
+            
+            console.log('🌱 FreshConnect Platform Loaded Successfully!');
+            console.log('Features: Real-time search, shopping cart, farmer profiles, user authentication');
+        });
+
+        // Additional utility functions
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#4CAF50' : '#ff4444'};
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+                z-index: 3000;
+                animation: slideInRight 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+
+        // Simulate real-time updates
+        function startRealTimeUpdates() {
+            setInterval(() => {
+                // Simulate new orders
+                const orderElements = document.querySelectorAll('.dashboard-number');
+                orderElements.forEach(element => {
+                    if (element.textContent.includes('50,000')) {
+                        const current = parseInt(element.textContent.replace(/[^\d]/g, ''));
+                        element.textContent = (current + Math.floor(Math.random() * 3) + 1).toLocaleString() + '+';
+                    }
+                });
+                
+                // Simulate stock updates
+                if (Math.random() > 0.7) {
+                    const productCards = document.querySelectorAll('.product-card');
+                    if (productCards.length > 0) {
+                        const randomCard = productCards[Math.floor(Math.random() * productCards.length)];
+                        const badge = document.createElement('span');
+                        badge.className = 'badge';
+                        badge.style.cssText = 'background: #ff9800; color: white; position: absolute; top: 10px; right: 10px;';
+                        badge.textContent = 'Fresh Stock!';
+                        randomCard.style.position = 'relative';
+                        randomCard.appendChild(badge);
+                        
+                        setTimeout(() => {
+                            if (badge.parentNode) badge.parentNode.removeChild(badge);
+                        }, 5000);
+                    }
+                }
+            }, 15000);
+        }
+
+        // Start real-time updates
+        setTimeout(startRealTimeUpdates, 5000);
+
+        // Enhanced search with auto-complete
+        let searchTimeout;
+        document.getElementById('searchInput').addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            const query = this.value.toLowerCase();
+            
+            if (query.length > 2) {
+                searchTimeout = setTimeout(() => {
+                    // Show suggestions
+                    const suggestions = products.filter(p => 
+                        p.name.toLowerCase().includes(query) ||
+                        p.farmer.toLowerCase().includes(query)
+                    ).slice(0, 5);
+                    
+                    // This could show a dropdown with suggestions
+                    console.log('Search suggestions:', suggestions.map(s => s.name));
+                }, 300);
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            // Escape key closes modals and cart
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.getElementById('cartSidebar').classList.remove('open');
+            }
+            
+            // Ctrl+K opens search
+            if (event.ctrlKey && event.key === 'k') {
+                event.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+        });
+
+        // Service Worker registration (for offline functionality)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // In a real app, register service worker here
+                console.log('Service Worker support detected');
+            });
+        }
+
+        // Performance monitoring
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const perfData = performance.timing;
+                const loadTime = perfData.loadEventEnd - perfData.navigationStart;
+                console.log('Page load time:', loadTime + 'ms');
+                
+                if (loadTime > 3000) {
+                    console.warn('Slow page load detected. Consider optimizing images and scripts.');
+                }
+            }, 0);
+        });
+        
+    </script>
+
+    <!-- Additional CSS for animations -->
+    <style>
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .product-card {
+            position: relative;
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        /* Loading states */
+        .loading {
+            position: relative;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #4CAF50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Hover effects for interactive elements */
+        .map-farmer {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+
+        /* Smooth transitions for all interactive elements */
+        * {
+            transition: all 0.3s ease;
+        }
+
+        /* Enhanced mobile responsiveness */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+            
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .page-section:not(.active) {
+                display: none;
+            }
+            
+            header, .cart-sidebar, .modal {
+                display: none;
+            }
+            
+            .btn {
+                display: none;
+            }
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .btn-primary {
+                background: #000;
+                color: #fff;
+                border: 2px solid #000;
+            }
+            
+            .btn-secondary {
+                background: #fff;
+                color: #000;
+                border: 2px solid #000;
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</body>
+</html>
